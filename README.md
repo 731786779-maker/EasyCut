@@ -1,5 +1,9 @@
 # EasyCut 1.6.2
 
+[简体中文](#简体中文) · [English](#english)
+
+## 简体中文
+
 导入素材，写一句剪辑要求，或留空直接生成。EasyCut 先写故事框架、分镜、文案、转场和声音安排，然后用实际素材核对来源与时间。系统最多自动检查三轮分镜。遇到无法补足的素材缺口时，点「查看素材核对」可了解原因，并选择是否按替代方案重试。
 
 分镜通过校验后，系统才向模型请求剪辑操作，并检查时间线是否兑现主要镜头。生成后点顶部「剪辑方案」可查看分镜、修订原因和版式来源。用户可试听、继续修改、采用或放弃草稿。
@@ -62,3 +66,36 @@ WorkBuddy 可使用该客户端的默认模型，也可以在 `.env` 的 `FRAMED
 ## 许可证
 
 [MIT](LICENSE)
+
+## English
+
+**Drop in your footage. Describe your edit. Get an editable first cut.**
+
+EasyCut is an open-source AI video editor that runs locally and opens in your browser. Import video, images, or audio, then describe what you want in one sentence. EasyCut checks its storyboard against the available media and builds a timeline you can play, trim, and refine.
+
+### What you can do
+
+- **Generate a first cut.** EasyCut plans the sequence, on-screen text, transitions, and sound before assembling an editable draft. Preview it before applying it to your project.
+- **Revise a specific moment.** Select a time range and tell the AI what to change, such as “speed up the opening” or “revise the title from 3 to 5 seconds.” Preview the result before accepting it.
+- **Work with an external AI.** Export a project handoff with timeline data and optional reference images. Import the returned edit instructions or project JSON and keep refining it in EasyCut.
+- **Finish the edit yourself.** Trim and split clips, adjust text and keyframes, and export the video in a format supported by your browser.
+
+### Getting started
+
+Install Node.js 22 or later. Chrome or Edge is recommended. From the project directory, start the editor in local demo mode:
+
+```sh
+FRAMEDESK_MODE=mock PORT=8794 npm start
+```
+
+Open [EasyCut locally](http://127.0.0.1:8794/). Demo mode lets you try the workflow without sending media to a model provider.
+
+For AI-powered edits, start EasyCut in subscription mode and sign in to a supported local client, such as Codex with `codex login` or WorkBuddy. You can also configure an OpenAI-compatible endpoint with [the environment template](.env.example).
+
+```sh
+PORT=8794 npm run subscription
+```
+
+In subscription mode, your prompts, media information, and reference frames are sent to your selected assistant. Original media stays on your device. Run `npm test` to check your setup.
+
+EasyCut is released under the [MIT License](LICENSE).
